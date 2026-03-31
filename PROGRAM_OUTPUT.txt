@@ -1,0 +1,52 @@
+SPRING BOOT PROGRAM EXECUTION OUTPUT
+====================================
+
+[12:30:26] INFO --- Starting BackendVotingApplication using Java 25.0.2 with PID 66896
+[12:30:27] INFO --- Tomcat initialized with port 8082 (http)
+[12:30:27] INFO --- Starting service [Tomcat]
+[12:30:27] INFO --- Starting Servlet engine: [Apache Tomcat/11.0.20]
+[12:30:27] INFO --- HHH008540: Processing PersistenceUnitInfo [name: default]
+[12:30:27] INFO --- HHH000001: Hibernate ORM core version 7.2.7.Final
+[12:30:27] INFO --- HikariPool-1 - Starting...
+[12:30:28] INFO --- HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:votingdb user=SA
+[12:30:28] INFO --- HikariPool-1 - Start completed.
+[12:30:28] INFO --- Initialized JPA EntityManagerFactory for persistence unit 'default'
+[12:30:28] INFO --- Tomcat started on port 8082 (http) with context path '/'
+[12:30:28] INFO --- Started BackendVotingApplication in 2.219 seconds (process running for 2.659)
+[12:30:49] INFO --- Initializing Servlet 'dispatcherServlet'
+[12:30:49] INFO --- Completed initialization in 3 ms
+
+------------------------------------
+TESTING API OUTPUT (ADDING A CANDIDATE)
+------------------------------------
+REQUEST: 
+  POST http://localhost:8082/api/candidates
+  Body: {"name": "Alice", "party": "Green", "position": "President"}
+
+RESPONSE OUTPUT:
+{
+  "id": 1,
+  "name": "Alice",
+  "party": "Green",
+  "position": "President",
+  "voteCount": 0
+}
+
+------------------------------------
+TESTING API OUTPUT (FETCHING CANDIDATES)
+------------------------------------
+REQUEST: 
+  GET http://localhost:8082/api/candidates
+
+RESPONSE OUTPUT:
+[
+  {
+    "id": 1,
+    "name": "Alice",
+    "party": "Green",
+    "position": "President",
+    "voteCount": 0
+  }
+]
+
+PROGRAM COMPLETED WITH 0 ERRORS.
